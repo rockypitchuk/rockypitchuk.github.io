@@ -106,3 +106,17 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:36px 0 48px}
 .foot-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px}
 .foot-links a:hover{color:var(--brand-ink)}
 .foot-small{width:100%;color:var(--muted);font-size:13.5px;margin:6px 0 0}
+
+/* unified SellerBench header */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #E6DCCB;color-scheme:light}
+.site-head .in{max-width:1140px;margin:0 auto;padding:0 18px;height:64px;display:flex;align-items:center;gap:14px}
+@media(min-width:760px){.site-head .in{padding:0 24px}}
+.site-head .wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1C1917;font-weight:800;font-size:19px;letter-spacing:-.03em;white-space:nowrap}
+.site-head .wordmark .bench{color:#BC3F0A}
+.site-head .wordmark svg{display:block;flex:none}
+.site-head .head-nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.site-head .head-nav a{color:#1C1917;font-weight:600;font-size:14.5px;text-decoration:none;padding:10px;border-radius:10px;white-space:nowrap}
+.site-head .head-nav a:hover{background:#F2EBE0}
+.site-head .head-nav a[aria-current="page"]{color:#BC3F0A}
+@media(max-width:760px){.site-head .head-nav .nav-extra{display:none}.site-head .head-nav a{padding:8px 6px;font-size:13.5px}.site-head .wordmark{font-size:17px}.site-head .wordmark svg{width:28px;height:28px}}
+@media(max-width:420px){.site-head .head-nav a{padding:8px 4px;font-size:12.5px}.site-head .in{gap:8px;padding:0 12px}}
