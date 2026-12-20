@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /delight-hampers/
 Disallow: /goldbank/
+Sitemap: https://sellerbench.co.uk/sitemap.xml
