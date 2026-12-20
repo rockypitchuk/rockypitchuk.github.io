@@ -95,12 +95,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <input id="email" name="email" type="email" maxlength="120" autocomplete="email" />
     </div>
 
+    <div style="position:absolute;left:-9999px" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
     <div class="form-actions">
-      <button class="btn" type="submit">Send suggestion</button>
+      <button class="btn" type="submit" id="send-btn">Send suggestion</button>
       <button class="btn ghost" type="button" id="copy-btn">Copy suggestion</button>
       <span class="copy-status" id="copy-status" role="status"></span>
     </div>
-    <p class="form-note">Sending opens a pre-filled suggestion in our public tracker for you to confirm — nothing is sent until you submit it there. Prefer not to? Use "Copy suggestion" and keep or share the text however you like.</p>
+    <p class="form-note">Your suggestion is emailed straight to us — no account needed. We only use your email address to reply about your suggestion.</p>
   </form>
 </main>
 
@@ -159,15 +164,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return lines.join('\n');
   }
 
+  var sendBtn = document.getElementById('send-btn');
+  var website = document.getElementById('website');
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     copyStatus.textContent = '';
     if (!validate()) { return; }
-    var title = 'Tool suggestion: ' + idea.value.trim();
-    var url = 'https://github.com/rockypitchuk/rockypitchuk.github.io/issues/new'
-      + '?title=' + encodeURIComponent(title)
-      + '&body=' + encodeURIComponent(suggestionText());
-    window.open(url, '_blank', 'noopener');
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Sending…';
+    fetch('https://sellerbench-email.athena-analytics.workers.dev/suggest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        idea: idea.value.trim(),
+        problem: problem.value.trim(),
+        marketplace: marketplace.value,
+        name: name.value.trim(),
+        email: email.value.trim(),
+        website: website.value
+      })
+    }).then(function (res) {
+      if (!res.ok) { throw new Error('send failed'); }
+      return res.json();
+    }).then(function (data) {
+      if (!data.ok) { throw new Error('send failed'); }
+      form.reset();
+      copyStatus.textContent = 'Thanks — your suggestion has been sent.';
+    }).catch(function () {
+      copyStatus.textContent = 'Sending failed. Use "Copy suggestion" and email it to us instead.';
+    }).finally(function () {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Send suggestion';
+    });
   });
 
   copyBtn.addEventListener('click', function () {
