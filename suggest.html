@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M3KQ29JK');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Suggest a tool — SellerBench</title>
+<meta name="description" content="Suggest a free tool for SellerBench: tell us the job you do every week as an e-commerce seller and the problem it would solve." />
+<link rel="canonical" href="https://sellerbench.co.uk/suggest.html" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<style>
+  .suggest-form{max-width:44em;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,4vw,36px);margin-bottom:56px}
+  .field{margin-bottom:22px}
+  .field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+  .field .hint{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+  .field input,.field textarea,.field select{width:100%;font:inherit;font-size:15.5px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+  .field textarea{min-height:120px;resize:vertical}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+  .field .error{display:none;color:var(--brand-ink);font-size:13.5px;font-weight:600;margin:6px 0 0}
+  .field.invalid .error{display:block}
+  .field.invalid input,.field.invalid textarea{border-color:var(--brand-ink)}
+  .form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .form-actions .btn{cursor:pointer;font-family:inherit}
+  .form-note{color:var(--muted);font-size:13.5px;margin:16px 0 0}
+  .copy-status{color:var(--brand-ink);font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M3KQ29JK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-head">
+  <div class="in">
+    <a class="wordmark" href="https://sellerbench.co.uk/" aria-label="SellerBench home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M14 18h36"/><path d="M14 28h36"/></g><rect x="9" y="36" width="46" height="7" rx="3.5" fill="#FF5C1A"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M17 43v10"/><path d="M47 43v10"/></g></svg><span>Seller<span class="bench">Bench</span></span></a>
+    <nav class="head-nav" aria-label="Main"><a href="https://sellerbench.co.uk/#tools">Tools</a><a href="https://sellerbench.co.uk/ebay-profit-calculator/">eBay</a><a href="https://sellerbench.co.uk/amazon-fba-calculator/">Amazon</a><a href="https://sellerbench.co.uk/suggest.html" aria-current="page">Suggest</a><a href="https://sellerbench.co.uk/suppliers.html" class="nav-extra">Suppliers</a><a href="https://sellerbench.co.uk/about.html" class="nav-extra">About</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" style="padding-bottom:28px">
+    <p class="eyebrow">Suggest a tool</p>
+    <h1>What should we <span class="accent">build next?</span></h1>
+    <p class="lede">SellerBench tools come from the sums and jobs sellers do every week. If there is a calculation you keep doing on the back of an envelope, tell us about it — the best suggestions become free tools here.</p>
+  </div>
+
+  <form class="suggest-form" id="suggest-form" novalidate>
+    <div class="field" id="field-idea">
+      <label for="idea">Tool idea</label>
+      <p class="hint">A short name or one line is fine — for example, "break-even price calculator for Etsy".</p>
+      <input id="idea" name="idea" type="text" maxlength="120" autocomplete="off" />
+      <p class="error">Please give your idea a short name.</p>
+    </div>
+
+    <div class="field" id="field-problem">
+      <label for="problem">What problem would it solve?</label>
+      <p class="hint">What do you do now, and what would the tool need to work out or show you?</p>
+      <textarea id="problem" name="problem" maxlength="2000"></textarea>
+      <p class="error">Please tell us the problem it would solve.</p>
+    </div>
+
+    <div class="field">
+      <label for="marketplace">Marketplace</label>
+      <select id="marketplace" name="marketplace">
+        <option value="">Not marketplace-specific</option>
+        <option>eBay</option>
+        <option>Amazon</option>
+        <option>Etsy</option>
+        <option>Shopify</option>
+        <option>Own website</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="name">Your name <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+      <input id="name" name="name" type="text" maxlength="80" autocomplete="name" />
+    </div>
+
+    <div class="field">
+      <label for="email">Email <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+      <p class="hint">Only if you are happy for us to reply about your suggestion.</p>
+      <input id="email" name="email" type="email" maxlength="120" autocomplete="email" />
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">Send suggestion</button>
+      <button class="btn ghost" type="button" id="copy-btn">Copy suggestion</button>
+      <span class="copy-status" id="copy-status" role="status"></span>
+    </div>
+    <p class="form-note">Sending opens a pre-filled suggestion in our public tracker for you to confirm — nothing is sent until you submit it there. Prefer not to? Use "Copy suggestion" and keep or share the text however you like.</p>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="wordmark" href="./" aria-label="SellerBench home">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M14 18h36"/><path d="M14 28h36"/></g><rect x="9" y="36" width="46" height="7" rx="3.5" fill="#FF5C1A"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M17 43v10"/><path d="M47 43v10"/></g></svg>
+      <span>Seller<span class="bench">Bench</span></span>
+    </a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/ebay-profit-calculator/">eBay Profit Calculator</a>
+      <a href="/amazon-fba-calculator/">Amazon FBA vs FBM Calculator</a>
+      <a href="suggest.html">Suggest a tool</a>
+      <a href="suppliers.html">Suppliers</a>
+      <a href="about.html">About</a>
+    </nav>
+    <p class="foot-small">SellerBench is a work in progress, built in the UK. Prices on the suppliers page were checked on the date shown there and can change — always confirm before ordering.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('suggest-form');
+  var idea = document.getElementById('idea');
+  var problem = document.getElementById('problem');
+  var marketplace = document.getElementById('marketplace');
+  var name = document.getElementById('name');
+  var email = document.getElementById('email');
+  var copyBtn = document.getElementById('copy-btn');
+  var copyStatus = document.getElementById('copy-status');
+
+  function validate() {
+    var ok = true;
+    [['field-idea', idea], ['field-problem', problem]].forEach(function (pair) {
+      var field = document.getElementById(pair[0]);
+      var valid = pair[1].value.trim().length > 0;
+      field.classList.toggle('invalid', !valid);
+      if (!valid && ok) { pair[1].focus(); }
+      ok = ok && valid;
+    });
+    return ok;
+  }
+
+  function suggestionText() {
+    var lines = [
+      'Tool idea: ' + idea.value.trim(),
+      '',
+      'Problem it would solve:',
+      problem.value.trim(),
+      '',
+      'Marketplace: ' + (marketplace.value || 'Not marketplace-specific')
+    ];
+    if (name.value.trim()) { lines.push('', 'Name: ' + name.value.trim()); }
+    if (email.value.trim()) { lines.push('Email: ' + email.value.trim()); }
+    lines.push('', 'Sent from sellerbench.co.uk/suggest.html');
+    return lines.join('\n');
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    copyStatus.textContent = '';
+    if (!validate()) { return; }
+    var title = 'Tool suggestion: ' + idea.value.trim();
+    var url = 'https://github.com/rockypitchuk/rockypitchuk.github.io/issues/new'
+      + '?title=' + encodeURIComponent(title)
+      + '&body=' + encodeURIComponent(suggestionText());
+    window.open(url, '_blank', 'noopener');
+  });
+
+  copyBtn.addEventListener('click', function () {
+    if (!validate()) { return; }
+    var text = suggestionText();
+    function done() { copyStatus.textContent = 'Copied.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { copyStatus.textContent = 'Copy failed — select the text manually.'; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  [idea, problem].forEach(function (input) {
+    input.addEventListener('input', function () {
+      input.closest('.field').classList.remove('invalid');
+    });
+  });
+})();
+</script>
+</body>
+</html>
