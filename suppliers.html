@@ -34,181 +34,177 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <main class="wrap">
-
-  <div class="hero" style="padding-bottom:28px">
-    <p class="eyebrow">Supplier shortlist</p>
+<style>
+.sup-tools{position:sticky;top:64px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);padding:16px 0 14px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.sup-search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:0 18px;max-width:520px}
+.sup-search:focus-within{border-color:var(--brand)}
+.sup-search input{border:0;outline:0;background:transparent;font:inherit;font-size:15.5px;padding:13px 0;width:100%;color:var(--ink)}
+.sup-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--brand)}
+.chip.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip-count{font-family:var(--mono);font-size:12px;opacity:.65;margin-left:4px}
+.sup-meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:0 0 20px}
+.sup-count{font-family:var(--mono);font-size:13px;color:var(--brand-ink);font-weight:600;white-space:nowrap}
+.sup-note{color:var(--muted);font-size:15px;margin:0;max-width:52em}
+.sup-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:44px}
+@media(min-width:680px){.sup-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.sup-grid{grid-template-columns:1fr 1fr 1fr}}
+.sup-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.sup-card[hidden]{display:none}
+.sup-pill{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--brand-tint);color:var(--brand-ink);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.sup-card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+.sup-good{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.sup-price{background:var(--surface2);border-radius:12px;padding:12px 14px;margin-top:auto}
+.sup-amount{display:block;font-family:var(--mono);font-weight:600;font-size:16px;margin-bottom:4px}
+.sup-detail{color:var(--muted);font-size:13.5px;line-height:1.5;display:block}
+.sup-visit{font-weight:700;font-size:15px;text-decoration:none;margin-top:16px}
+.sup-visit:hover{text-decoration:underline}
+.sup-empty{text-align:center;padding:56px 20px;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted);margin-bottom:44px}
+.sup-empty strong{color:var(--ink);display:block;font-size:18px;margin-bottom:6px}
+.sup-empty button{font:inherit;font-weight:700;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;margin-top:14px}
+</style>
+  <div class="hero" style="padding-bottom:8px">
+    <p class="eyebrow">Supplier directory</p>
     <h1>Packaging suppliers, with <span class="accent">real prices</span>.</h1>
     <p class="lede">The consumables sellers buy again and again — mailers, boxes, tape, labels, wrap — from UK suppliers we have researched, with the price per unit worked out so you can compare like with like.</p>
-    <p class="checked">Prices checked on supplier websites, 16 December 2026. Delivery is extra unless stated. Prices change, so confirm before you order.</p>
+    <p class="checked">Prices checked on supplier websites, 16 December 2026 (Gadsby 19 December). Delivery is extra unless stated. Confirm before you order. No ratings yet — we will not invent them.</p>
   </div>
+
+  <div class="sup-tools">
+    <label class="sup-search"><span aria-hidden="true">⌕</span><input id="sup-search" type="search" placeholder="Search supplier or product — e.g. mailers, tape, Sadlers" aria-label="Search suppliers"></label>
+    <div class="sup-chips" role="group" aria-label="Filter by category"><button class="chip is-active" data-filter="all" aria-pressed="true">All <span class="chip-count">14</span></button><button class="chip" data-filter="poly-mailers" aria-pressed="false">Poly mailers &amp; mailing bags <span class="chip-count">3</span></button><button class="chip" data-filter="used-boxes" aria-pressed="false">Used boxes <span class="chip-count">2</span></button><button class="chip" data-filter="tape" aria-pressed="false">Packing tape <span class="chip-count">3</span></button><button class="chip" data-filter="labels" aria-pressed="false">Thermal shipping labels <span class="chip-count">2</span></button><button class="chip" data-filter="bubble-wrap" aria-pressed="false">Bubble wrap &amp; void fill <span class="chip-count">3</span></button><button class="chip" data-filter="shrink-wrap-bags" aria-pressed="false">Shrink wrap bags <span class="chip-count">1</span></button></div>
+  </div>
+
+  <div class="sup-meta"><span class="sup-count" id="sup-count"></span><p class="sup-note" id="sup-note"></p></div>
+
+  <div class="sup-grid" id="sup-grid"><article class="sup-card" data-category="poly-mailers" data-search="kite packaging poly mailers &amp; mailing bags large uk packaging supplier with a wide mailing-bag range, including heavy-duty 90-micron bags sized to royal mail parcel bands. best value at pack and pallet quantities. 7.6p per bag heavy-duty mailing bags 250 × 350mm, buying 1–4 packs of 1,000. falls to 4.6p per bag at pallet quantity.">
+          <span class="sup-pill">Poly mailers &amp; mailing bags</span>
+          <h3>Kite Packaging</h3>
+          <p class="sup-good">Large UK packaging supplier with a wide mailing-bag range, including heavy-duty 90-micron bags sized to Royal Mail parcel bands. Best value at pack and pallet quantities.</p>
+          <div class="sup-price"><span class="sup-amount">7.6p per bag</span><span class="sup-detail">Heavy-duty mailing bags 250 × 350mm, buying 1–4 packs of 1,000. Falls to 4.6p per bag at pallet quantity.</span></div>
+          <a class="sup-visit" href="https://www.kitepackaging.co.uk/scp/mailing-bags/heavy-duty-mailing-bags/" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="poly-mailers" data-search="raja (formerly rajapack) poly mailers &amp; mailing bags long-established packaging supplier. grey mailing bags in nine sizes from 250 × 350mm upwards, plus small mini-packs if you are not ready to buy by the thousand. from £6.99 mini packs of 100 mailing bags — a low-commitment way to start, at roughly 7p a bag.">
+          <span class="sup-pill">Poly mailers &amp; mailing bags</span>
+          <h3>RAJA (formerly Rajapack)</h3>
+          <p class="sup-good">Long-established packaging supplier. Grey mailing bags in nine sizes from 250 × 350mm upwards, plus small mini-packs if you are not ready to buy by the thousand.</p>
+          <div class="sup-price"><span class="sup-amount">From £6.99</span><span class="sup-detail">Mini packs of 100 mailing bags — a low-commitment way to start, at roughly 7p a bag.</span></div>
+          <a class="sup-visit" href="https://www.rajapack.co.uk/envelopes-mailing-bags/polythene-mailing-bags/mini-pack-plastic-mailing-bags_OFF_UK_00395.html" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="poly-mailers" data-search="parcel pack poly mailers &amp; mailing bags stockport-based packaging supplier with uk-manufactured mailing bags in twelve sizes, plus padded envelopes, pip boxes, tape and thermal labels. free samples on request and same-day dispatch. £4.15 per 100 grey mailing bags 10 × 14 inch, pack of 100 (about 4.2p a bag; vat basis not stated on the product page). free delivery on orders over £100.">
+          <span class="sup-pill">Poly mailers &amp; mailing bags</span>
+          <h3>Parcel Pack</h3>
+          <p class="sup-good">Stockport-based packaging supplier with UK-manufactured mailing bags in twelve sizes, plus padded envelopes, PiP boxes, tape and thermal labels. Free samples on request and same-day dispatch.</p>
+          <div class="sup-price"><span class="sup-amount">£4.15 per 100</span><span class="sup-detail">Grey mailing bags 10 × 14 inch, pack of 100 (about 4.2p a bag; VAT basis not stated on the product page). Free delivery on orders over £100.</span></div>
+          <a class="sup-visit" href="https://parcelpack.co.uk" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="used-boxes" data-search="sadlers used boxes specialist in used and surplus boxes with a very large, changing stock list. quarter, half and full pallets, with free mainland uk delivery over a minimum order value. from 10p per box at bulk quantity (3,000 boxes, 280 × 147 × 223mm). a plain 480 × 280 × 175mm box was 59p each by the quarter pallet of 200, 30p by the full pallet of 750.">
+          <span class="sup-pill">Used boxes</span>
+          <h3>Sadlers</h3>
+          <p class="sup-good">Specialist in used and surplus boxes with a very large, changing stock list. Quarter, half and full pallets, with free mainland UK delivery over a minimum order value.</p>
+          <div class="sup-price"><span class="sup-amount">From 10p per box</span><span class="sup-detail">At bulk quantity (3,000 boxes, 280 × 147 × 223mm). A plain 480 × 280 × 175mm box was 59p each by the quarter pallet of 200, 30p by the full pallet of 750.</span></div>
+          <a class="sup-visit" href="https://sadlers.co.uk/" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="used-boxes" data-search="reuseabox used boxes used boxes sold in bundles as small as 25, which suits sellers who cannot store a pallet. plain and printed, single and double wall. 78p per box heavy-duty plain double-wall box 300 × 230 × 300mm, bundle of 25. falls to 45p per box on a full pallet of 600.">
+          <span class="sup-pill">Used boxes</span>
+          <h3>Reuseabox</h3>
+          <p class="sup-good">Used boxes sold in bundles as small as 25, which suits sellers who cannot store a pallet. Plain and printed, single and double wall.</p>
+          <div class="sup-price"><span class="sup-amount">78p per box</span><span class="sup-detail">Heavy-duty plain double-wall box 300 × 230 × 300mm, bundle of 25. Falls to 45p per box on a full pallet of 600.</span></div>
+          <a class="sup-visit" href="https://www.reuseabox.co.uk/product/used-heavy-duty-plain-double-wall-box-300-x-230-x-300mm/" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="tape" data-search="gtse packing tape trade supplies with simple pack pricing on standard brown acrylic tape. £4.39 ex vat pack of 6 rolls, 48mm × 66m — about 73p a roll before vat.">
+          <span class="sup-pill">Packing tape</span>
+          <h3>GTSE</h3>
+          <p class="sup-good">Trade supplies with simple pack pricing on standard brown acrylic tape.</p>
+          <div class="sup-price"><span class="sup-amount">£4.39 ex VAT</span><span class="sup-detail">Pack of 6 rolls, 48mm × 66m — about 73p a roll before VAT.</span></div>
+          <a class="sup-visit" href="https://gtse.co.uk/acrylic-brown-packaging-tape" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="tape" data-search="schott packaging packing tape packaging supplier with clear quantity breaks, from 3 rolls up to pallet loads, and next-working-day delivery on orders by 3pm. £27.00 ex vat 36 rolls of clear 48mm × 66m tape — 75p a roll. a 6-roll pack was £6.50 ex vat.">
+          <span class="sup-pill">Packing tape</span>
+          <h3>Schott Packaging</h3>
+          <p class="sup-good">Packaging supplier with clear quantity breaks, from 3 rolls up to pallet loads, and next-working-day delivery on orders by 3pm.</p>
+          <div class="sup-price"><span class="sup-amount">£27.00 ex VAT</span><span class="sup-detail">36 rolls of clear 48mm × 66m tape — 75p a roll. A 6-roll pack was £6.50 ex VAT.</span></div>
+          <a class="sup-visit" href="https://schottpackaging.co.uk/product/clear-packing-tape-48mm-x-66m/" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="tape" data-search="davpack packing tape long-running packaging supplier; handy if you need tape and a dispenser together, or kraft paper tape instead of plastic. £14.33 ex vat kit of 6 rolls of 48mm × 66m tape with a dispenser.">
+          <span class="sup-pill">Packing tape</span>
+          <h3>Davpack</h3>
+          <p class="sup-good">Long-running packaging supplier; handy if you need tape and a dispenser together, or kraft paper tape instead of plastic.</p>
+          <div class="sup-price"><span class="sup-amount">£14.33 ex VAT</span><span class="sup-detail">Kit of 6 rolls of 48mm × 66m tape with a dispenser.</span></div>
+          <a class="sup-visit" href="https://www.davpack.co.uk/adhesive-tapes-dispensers/gummed-paper-tape/packing-tape-dispenser-and-tape-kit.htm" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="labels" data-search="pack solution thermal shipping labels manchester packaging supplier with plain thermal labels on rolls and fanfold stacks, and free royal mail tracked 48 delivery on uk orders with no minimum. £5.50 ex vat roll of 500 labels, 100 × 150mm — 1.1p per label before vat.">
+          <span class="sup-pill">Thermal shipping labels</span>
+          <h3>Pack Solution</h3>
+          <p class="sup-good">Manchester packaging supplier with plain thermal labels on rolls and fanfold stacks, and free Royal Mail Tracked 48 delivery on UK orders with no minimum.</p>
+          <div class="sup-price"><span class="sup-amount">£5.50 ex VAT</span><span class="sup-detail">Roll of 500 labels, 100 × 150mm — 1.1p per label before VAT.</span></div>
+          <a class="sup-visit" href="https://www.packsolution.co.uk/blogs/news/thermal-labels-wholesale-bulk-rolls" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="labels" data-search="positive id labelling thermal shipping labels labels made to order in derbyshire, with a choice of core sizes for desktop and industrial printers and direct thermal or thermal transfer stock. from £23.99 ex vat 100 × 150mm label packs, priced by core size and quantity on the product page.">
+          <span class="sup-pill">Thermal shipping labels</span>
+          <h3>Positive ID Labelling</h3>
+          <p class="sup-good">Labels made to order in Derbyshire, with a choice of core sizes for desktop and industrial printers and direct thermal or thermal transfer stock.</p>
+          <div class="sup-price"><span class="sup-amount">From £23.99 ex VAT</span><span class="sup-detail">100 × 150mm label packs, priced by core size and quantity on the product page.</span></div>
+          <a class="sup-visit" href="https://pid-labelling.co.uk/product/100x150mm-thermal-labels/" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="bubble-wrap" data-search="priory direct bubble wrap &amp; void fill packaging and business supplies with quantity breaks on protective packaging; free uk mainland delivery on orders over £250. £35.21 ex vat bundle of 3 rolls, 500mm × 100m small bubble — £11.74 a roll, falling with more bundles.">
+          <span class="sup-pill">Bubble wrap &amp; void fill</span>
+          <h3>Priory Direct</h3>
+          <p class="sup-good">Packaging and business supplies with quantity breaks on protective packaging; free UK mainland delivery on orders over £250.</p>
+          <div class="sup-price"><span class="sup-amount">£35.21 ex VAT</span><span class="sup-detail">Bundle of 3 rolls, 500mm × 100m small bubble — £11.74 a roll, falling with more bundles.</span></div>
+          <a class="sup-visit" href="https://www.priorydirect.co.uk/protective-packaging/bubble-wrap/small-bubbles-economy-bubble-wrap-sbebw5003.html" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="bubble-wrap" data-search="pack solution bubble wrap &amp; void fill single rolls without committing to a bundle, plus paper alternatives — honeycomb wrap, kraft paper, air cushions and packing peanuts. £14.50 ex vat single roll, 500mm × 100m small bubble — 14.5p per metre.">
+          <span class="sup-pill">Bubble wrap &amp; void fill</span>
+          <h3>Pack Solution</h3>
+          <p class="sup-good">Single rolls without committing to a bundle, plus paper alternatives — honeycomb wrap, kraft paper, air cushions and packing peanuts.</p>
+          <div class="sup-price"><span class="sup-amount">£14.50 ex VAT</span><span class="sup-detail">Single roll, 500mm × 100m small bubble — 14.5p per metre.</span></div>
+          <a class="sup-visit" href="https://www.packsolution.co.uk/blogs/news/bubble-wrap-protective-packaging-manchester" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="bubble-wrap" data-search="schott packaging bubble wrap &amp; void fill small and large bubble rolls in widths from 300mm to 1500mm, including anti-static options for electronics. £10.45 ex vat large bubble wrap roll, 500mm × 50m.">
+          <span class="sup-pill">Bubble wrap &amp; void fill</span>
+          <h3>Schott Packaging</h3>
+          <p class="sup-good">Small and large bubble rolls in widths from 300mm to 1500mm, including anti-static options for electronics.</p>
+          <div class="sup-price"><span class="sup-amount">£10.45 ex VAT</span><span class="sup-detail">Large bubble wrap roll, 500mm × 50m.</span></div>
+          <a class="sup-visit" href="https://schottpackaging.co.uk/product-category/protection/bubble-wrap-rolls-packaging/" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article><article class="sup-card" data-category="shrink-wrap-bags" data-search="gadsby shrink wrap bags uk hamper and gift packaging specialist. free delivery on orders over £150 + vat. from £6.40 ex vat 40 × 60cm shrink wrap bags, pack of 50, fits trays up to 40 × 30cm — checked 19 december 2026, stock due mid-march; large 55 × 70cm in stock from £8.00 ex vat.">
+          <span class="sup-pill">Shrink wrap bags</span>
+          <h3>Gadsby</h3>
+          <p class="sup-good">UK hamper and gift packaging specialist. Free delivery on orders over £150 + VAT.</p>
+          <div class="sup-price"><span class="sup-amount">From £6.40 ex VAT</span><span class="sup-detail">40 × 60cm shrink wrap bags, pack of 50, fits trays up to 40 × 30cm — checked 19 December 2026, stock due mid-March; large 55 × 70cm in stock from £8.00 ex VAT.</span></div>
+          <a class="sup-visit" href="https://www.gadsby.co.uk/products/shrink-wrap-bags-medium-50" rel="noopener" target="_blank">Visit supplier <span aria-hidden="true">↗</span></a>
+        </article></div>
+  <div class="sup-empty" id="sup-empty" hidden><strong>No suppliers match that.</strong>Try a different category or search term.<br><button id="sup-reset" type="button">Show all 14 listings</button></div>
 
   <div class="note" style="margin-bottom:48px">
-    <p><strong>This is a starting shortlist, not a finished directory.</strong> It will grow, category by category. Seller ratings are planned, so listings will eventually carry the experience of people who actually buy from these suppliers. Until then there are no ratings here — we will not invent them.</p>
-    <p>Where a price is quoted, it is the price we found on the supplier's own page on the date above, at the quantity shown. Small packs cost more per unit than pallets; that is the trade-off in every category below.</p>
+    <p><strong>Know a supplier who should be on this list?</strong> The directory will grow category by category, and seller ratings are planned so it reflects real buying experience. For now, treat this page as a researched starting point: check the live price, the pack quantity and the delivery cost before you commit.</p>
   </div>
-
-  <section class="cat" id="poly-mailers" style="padding-top:0">
-    <h2>Poly mailers &amp; mailing bags</h2>
-    <p class="cat-sub">For clothing, soft goods and anything that does not need a box. The per-bag price drops sharply with quantity, so the pack size matters as much as the supplier.</p>
-
-    <article class="supplier">
-      <h3><a href="https://www.kitepackaging.co.uk/scp/mailing-bags/heavy-duty-mailing-bags/" rel="noopener">Kite Packaging</a></h3>
-      <p class="good-for">Large UK packaging supplier with a wide mailing-bag range, including heavy-duty 90-micron bags sized to Royal Mail parcel bands. Best value at pack and pallet quantities.</p>
-      <div class="price-line">
-        <span class="price">7.6p per bag</span>
-        <span class="detail">Heavy-duty mailing bags 250 × 350mm, buying 1–4 packs of 1,000. Falls to 4.6p per bag at pallet quantity.</span>
-      </div>
-    </article>
-
-    <article class="supplier">
-      <h3><a href="https://www.rajapack.co.uk/envelopes-mailing-bags/polythene-mailing-bags/mini-pack-plastic-mailing-bags_OFF_UK_00395.html" rel="noopener">RAJA (formerly Rajapack)</a></h3>
-      <p class="good-for">Long-established packaging supplier. Grey mailing bags in nine sizes from 250 × 350mm upwards, plus small mini-packs if you are not ready to buy by the thousand.</p>
-      <div class="price-line">
-        <span class="price">From £6.99</span>
-        <span class="detail">Mini packs of 100 mailing bags — a low-commitment way to start, at roughly 7p a bag.</span>
-      </div>
-    </article>
-
-    <article class="supplier">
-      <h3><a href="https://parcelpack.co.uk" rel="noopener">Parcel Pack</a></h3>
-      <p class="good-for">Stockport-based packaging supplier with UK-manufactured mailing bags in twelve sizes, plus padded envelopes, PiP boxes, tape and thermal labels. Free samples on request and same-day dispatch.</p>
-      <div class="price-line">
-        <span class="price">£4.15 per 100</span>
-        <span class="detail">Grey mailing bags 10 × 14 inch, pack of 100 (about 4.2p a bag; VAT basis not stated on the product page). Free delivery on orders over £100.</span>
-      </div>
-    </article>
-  </section>
-
-  <section class="cat" id="used-boxes">
-    <h2>Used boxes</h2>
-    <p class="cat-sub">Once-used boxes from businesses that no longer need them. Far cheaper than new if you can take pallet quantities, and sizes come and go with whatever stock has been rescued — check what is in before planning around a size.</p>
-
-    <article class="supplier">
-      <h3><a href="https://sadlers.co.uk/" rel="noopener">Sadlers</a></h3>
-      <p class="good-for">Specialist in used and surplus boxes with a very large, changing stock list. Quarter, half and full pallets, with free mainland UK delivery over a minimum order value.</p>
-      <div class="price-line">
-        <span class="price">From 10p per box</span>
-        <span class="detail">At bulk quantity (3,000 boxes, 280 × 147 × 223mm). A plain 480 × 280 × 175mm box was 59p each by the quarter pallet of 200, 30p by the full pallet of 750.</span>
-      </div>
-    </article>
-
-    <article class="supplier">
-      <h3><a href="https://www.reuseabox.co.uk/product/used-heavy-duty-plain-double-wall-box-300-x-230-x-300mm/" rel="noopener">Reuseabox</a></h3>
-      <p class="good-for">Used boxes sold in bundles as small as 25, which suits sellers who cannot store a pallet. Plain and printed, single and double wall.</p>
-      <div class="price-line">
-        <span class="price">78p per box</span>
-        <span class="detail">Heavy-duty plain double-wall box 300 × 230 × 300mm, bundle of 25. Falls to 45p per box on a full pallet of 600.</span>
-      </div>
-    </article>
-  </section>
-
-  <section class="cat" id="tape">
-    <h2>Packing tape</h2>
-    <p class="cat-sub">Standard 48mm × 66m rolls. The difference between buying 6 rolls and 36 is roughly double the price per roll, so tape is worth buying ahead.</p>
-
-    <article class="supplier">
-      <h3><a href="https://gtse.co.uk/acrylic-brown-packaging-tape" rel="noopener">GTSE</a></h3>
-      <p class="good-for">Trade supplies with simple pack pricing on standard brown acrylic tape.</p>
-      <div class="price-line">
-        <span class="price">£4.39 ex VAT</span>
-        <span class="detail">Pack of 6 rolls, 48mm × 66m — about 73p a roll before VAT.</span>
-      </div>
-    </article>
-
-    <article class="supplier">
-      <h3><a href="https://schottpackaging.co.uk/product/clear-packing-tape-48mm-x-66m/" rel="noopener">Schott Packaging</a></h3>
-      <p class="good-for">Packaging supplier with clear quantity breaks, from 3 rolls up to pallet loads, and next-working-day delivery on orders by 3pm.</p>
-      <div class="price-line">
-        <span class="price">£27.00 ex VAT</span>
-        <span class="detail">36 rolls of clear 48mm × 66m tape — 75p a roll. A 6-roll pack was £6.50 ex VAT.</span>
-      </div>
-    </article>
-
-    <article class="supplier">
-      <h3><a href="https://www.davpack.co.uk/adhesive-tapes-dispensers/gummed-paper-tape/packing-tape-dispenser-and-tape-kit.htm" rel="noopener">Davpack</a></h3>
-      <p class="good-for">Long-running packaging supplier; handy if you need tape and a dispenser together, or kraft paper tape instead of plastic.</p>
-      <div class="price-line">
-        <span class="price">£14.33 ex VAT</span>
-        <span class="detail">Kit of 6 rolls of 48mm × 66m tape with a dispenser.</span>
-      </div>
-    </article>
-  </section>
-
-  <section class="cat" id="labels">
-    <h2>Thermal shipping labels</h2>
-    <p class="cat-sub">The standard 100 × 150mm (4 × 6 inch) label for Royal Mail, DPD and marketplace shipping. Direct thermal, so no ink or ribbon to buy. Watch the core size — most desktop printers take a 25mm core.</p>
-
-    <article class="supplier">
-      <h3><a href="https://www.packsolution.co.uk/blogs/news/thermal-labels-wholesale-bulk-rolls" rel="noopener">Pack Solution</a></h3>
-      <p class="good-for">Manchester packaging supplier with plain thermal labels on rolls and fanfold stacks, and free Royal Mail Tracked 48 delivery on UK orders with no minimum.</p>
-      <div class="price-line">
-        <span class="price">£5.50 ex VAT</span>
-        <span class="detail">Roll of 500 labels, 100 × 150mm — 1.1p per label before VAT.</span>
-      </div>
-    </article>
-
-    <article class="supplier">
-      <h3><a href="https://pid-labelling.co.uk/product/100x150mm-thermal-labels/" rel="noopener">Positive ID Labelling</a></h3>
-      <p class="good-for">Labels made to order in Derbyshire, with a choice of core sizes for desktop and industrial printers and direct thermal or thermal transfer stock.</p>
-      <div class="price-line">
-        <span class="price">From £23.99 ex VAT</span>
-        <span class="detail">100 × 150mm label packs, priced by core size and quantity on the product page.</span>
-      </div>
-    </article>
-  </section>
-
-  <section class="cat" id="bubble-wrap">
-    <h2>Bubble wrap &amp; void fill</h2>
-    <p class="cat-sub">Priced here on the common 500mm × 100m small-bubble roll. Bundles of three rolls are where the per-roll price starts to fall.</p>
-
-    <article class="supplier">
-      <h3><a href="https://www.priorydirect.co.uk/protective-packaging/bubble-wrap/small-bubbles-economy-bubble-wrap-sbebw5003.html" rel="noopener">Priory Direct</a></h3>
-      <p class="good-for">Packaging and business supplies with quantity breaks on protective packaging; free UK mainland delivery on orders over £250.</p>
-      <div class="price-line">
-        <span class="price">£35.21 ex VAT</span>
-        <span class="detail">Bundle of 3 rolls, 500mm × 100m small bubble — £11.74 a roll, falling with more bundles.</span>
-      </div>
-    </article>
-
-    <article class="supplier">
-      <h3><a href="https://www.packsolution.co.uk/blogs/news/bubble-wrap-protective-packaging-manchester" rel="noopener">Pack Solution</a></h3>
-      <p class="good-for">Single rolls without committing to a bundle, plus paper alternatives — honeycomb wrap, kraft paper, air cushions and packing peanuts.</p>
-      <div class="price-line">
-        <span class="price">£14.50 ex VAT</span>
-        <span class="detail">Single roll, 500mm × 100m small bubble — 14.5p per metre.</span>
-      </div>
-    </article>
-
-    <article class="supplier">
-      <h3><a href="https://schottpackaging.co.uk/product-category/protection/bubble-wrap-rolls-packaging/" rel="noopener">Schott Packaging</a></h3>
-      <p class="good-for">Small and large bubble rolls in widths from 300mm to 1500mm, including anti-static options for electronics.</p>
-      <div class="price-line">
-        <span class="price">£10.45 ex VAT</span>
-        <span class="detail">Large bubble wrap roll, 500mm × 50m.</span>
-      </div>
-    </article>
-  </section>
-
-  <section class="cat" id="shrink-wrap-bags">
-    <h2>Shrink wrap bags</h2>
-    <p class="cat-sub">For hamper and gift-box finishing: box or tray in the bag, tape the loose sides, heat gun shrinks it tight. No impulse sealer needed.</p>
-
-    <article class="supplier">
-      <h3><a href="https://www.gadsby.co.uk/products/shrink-wrap-bags-medium-50" rel="noopener">Gadsby</a></h3>
-      <p class="good-for">UK hamper and gift packaging specialist. Free delivery on orders over £150 + VAT.</p>
-      <div class="price-line">
-        <span class="price">From £6.40 ex VAT</span>
-        <span class="detail">40 × 60cm shrink wrap bags, pack of 50, fits trays up to 40 × 30cm — checked 19 December 2026, stock due mid-March; large 55 × 70cm in stock from £8.00 ex VAT.</span>
-      </div>
-    </article>
-  </section>
-
-  <div class="note">
-    <p><strong>Know a supplier who should be on this list?</strong> The directory will grow, and seller ratings are planned so it reflects real buying experience. For now, treat this page as a researched starting point: check the live price, the pack quantity and the delivery cost before you commit.</p>
-  </div>
-
 </main>
-
+<script>
+(function(){
+  var notes={"poly-mailers": "For clothing, soft goods and anything that does not need a box. The per-bag price drops sharply with quantity, so the pack size matters as much as the supplier.", "used-boxes": "Once-used boxes from businesses that no longer need them. Far cheaper than new if you can take pallet quantities, and sizes come and go with whatever stock has been rescued \u2014 check what is in before planning around a size.", "tape": "Standard 48mm \u00d7 66m rolls. The difference between buying 6 rolls and 36 is roughly double the price per roll, so tape is worth buying ahead.", "labels": "The standard 100 \u00d7 150mm (4 \u00d7 6 inch) label for Royal Mail, DPD and marketplace shipping. Direct thermal, so no ink or ribbon to buy. Watch the core size \u2014 most desktop printers take a 25mm core.", "bubble-wrap": "Priced here on the common 500mm \u00d7 100m small-bubble roll. Bundles of three rolls are where the per-roll price starts to fall.", "shrink-wrap-bags": "For hamper and gift-box finishing: box or tray in the bag, tape the loose sides, heat gun shrinks it tight. No impulse sealer needed.", "all": "Filter by what you buy, or search a supplier or product. Prices are per the pack or quantity shown \u2014 small packs cost more per unit than pallets."};
+  var cards=[].slice.call(document.querySelectorAll('.sup-card'));
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var search=document.getElementById('sup-search');
+  var count=document.getElementById('sup-count');
+  var note=document.getElementById('sup-note');
+  var empty=document.getElementById('sup-empty');
+  var grid=document.getElementById('sup-grid');
+  var active='all';
+  function apply(){
+    var q=search.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var ok=(active==='all'||card.dataset.category===active)&&(!q||card.dataset.search.indexOf(q)>-1);
+      card.hidden=!ok; if(ok)shown++;
+    });
+    count.textContent=shown+' of '+cards.length+' listings';
+    note.textContent=notes[active]||'';
+    empty.hidden=shown>0; grid.hidden=shown===0;
+  }
+  chips.forEach(function(chip){chip.addEventListener('click',function(){
+    active=chip.dataset.filter;
+    chips.forEach(function(c){c.classList.toggle('is-active',c===chip);c.setAttribute('aria-pressed',c===chip?'true':'false');});
+    apply();
+  });});
+  search.addEventListener('input',apply);
+  document.getElementById('sup-reset').addEventListener('click',function(){
+    search.value='';active='all';
+    chips.forEach(function(c,i){c.classList.toggle('is-active',i===0);c.setAttribute('aria-pressed',i===0?'true':'false');});
+    apply();
+  });
+  apply();
+})();
+</script>
 <footer>
   <div class="wrap foot-in">
     <a class="wordmark" href="./" aria-label="SellerBench home">
