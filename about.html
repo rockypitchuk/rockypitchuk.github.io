@@ -29,7 +29,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="site-head">
   <div class="in">
     <a class="wordmark" href="https://sellerbench.co.uk/" aria-label="SellerBench home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M14 18h36"/><path d="M14 28h36"/></g><rect x="9" y="36" width="46" height="7" rx="3.5" fill="#FF5C1A"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M17 43v10"/><path d="M47 43v10"/></g></svg><span>Seller<span class="bench">Bench</span></span></a>
-    <nav class="head-nav" aria-label="Main"><a href="https://sellerbench.co.uk/#tools">Tools</a><a href="https://sellerbench.co.uk/ebay-profit-calculator/">eBay</a><a href="https://sellerbench.co.uk/amazon-fba-calculator/">Amazon</a><a href="https://sellerbench.co.uk/guides.html">Guides</a><a href="https://sellerbench.co.uk/suggest.html">Suggest</a><a href="https://sellerbench.co.uk/suppliers.html">Suppliers</a><a href="https://sellerbench.co.uk/about.html" aria-current="page">About</a></nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="head-nav" id="main-nav" aria-label="Main"><a href="https://sellerbench.co.uk/#tools">Tools</a><a href="https://sellerbench.co.uk/ebay-profit-calculator/">eBay</a><a href="https://sellerbench.co.uk/amazon-fba-calculator/">Amazon</a><a href="https://sellerbench.co.uk/guides.html">Guides</a><a href="https://sellerbench.co.uk/suggest.html">Suggest</a><a href="https://sellerbench.co.uk/suppliers.html">Suppliers</a><a href="https://sellerbench.co.uk/about.html" aria-current="page">About</a></nav>
   </div>
 </header>
 
@@ -71,5 +71,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 
-</body>
+<script>document.querySelectorAll('.nav-toggle').forEach(function(b){var n=document.getElementById('main-nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})})});</script></body>
 </html>
