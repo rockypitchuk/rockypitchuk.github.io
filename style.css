@@ -118,5 +118,5 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:36px 0 48px}
 .site-head .head-nav a{color:#1C1917;font-weight:600;font-size:14.5px;text-decoration:none;padding:10px;border-radius:10px;white-space:nowrap}
 .site-head .head-nav a:hover{background:#F2EBE0}
 .site-head .head-nav a[aria-current="page"]{color:#BC3F0A}
-@media(max-width:760px){.site-head .head-nav .nav-extra{display:none}.site-head .head-nav a{padding:8px 6px;font-size:13.5px}.site-head .wordmark{font-size:17px}.site-head .wordmark svg{width:28px;height:28px}}
+@media(max-width:760px){.site-head .in{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:6px;row-gap:2px}.site-head .head-nav{order:3;flex-basis:100%;margin-left:0;overflow-x:auto;scrollbar-width:none}.site-head .head-nav::-webkit-scrollbar{display:none}.site-head .head-nav a{padding:7px 8px;font-size:13.5px}.site-head .wordmark{font-size:17px}.site-head .wordmark svg{width:28px;height:28px}}
 @media(max-width:420px){.site-head .head-nav a{padding:8px 4px;font-size:12.5px}.site-head .in{gap:8px;padding:0 12px}}
